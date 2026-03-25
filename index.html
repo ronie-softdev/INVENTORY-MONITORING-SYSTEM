@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockPulse Inventory Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <div class="logo-text">STOCK<span>PULSE</span></div>
+      </div>
+      <div class="header-meta">
+        <div>INVENTORY MONITOR v2.6</div>
+        <div id="currentDate"></div>
+      </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Total SKUs</span>
+        <span class="stat-value" id="totalItems">0</span>
+        <span class="stat-sub" id="totalCategories">across 0 categories</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Portfolio Value</span>
+        <span class="stat-value green" id="totalValue">₱0.00</span>
+        <span class="stat-sub">total stock value</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Low Stock</span>
+        <span class="stat-value yellow" id="lowCount">0</span>
+        <span class="stat-sub">items below threshold</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Out of Stock</span>
+        <span class="stat-value red" id="outCount">0</span>
+        <span class="stat-sub">needs reordering</span>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by name or SKU..."
+          />
+        </div>
+
+        <div class="filter-group" id="filterGroup"></div>
+
+        <button class="add-btn" id="addBtn">+ Add Item</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Item <span class="sort-arrow">↕</span></th>
+              <th data-sort="category">Category <span class="sort-arrow">↕</span></th>
+              <th data-sort="status">Status <span class="sort-arrow">↕</span></th>
+              <th data-sort="stock">Stock <span class="sort-arrow">↕</span></th>
+              <th data-sort="price">Price <span class="sort-arrow">↕</span></th>
+              <th data-sort="lastUpdated">Updated <span class="sort-arrow">↕</span></th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer" id="tableFooter">Showing 0 of 0 items</div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Add New Item</div>
+        <button class="close-btn" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Item Name</label>
+          <input class="form-input" id="itemName" placeholder="e.g. Wireless Headphones" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">SKU</label>
+          <input class="form-input" id="itemSku" placeholder="e.g. WH-2024" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="itemCategory"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Current Stock</label>
+          <input class="form-input" type="number" min="0" id="itemStock" placeholder="0" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Min Stock Threshold</label>
+          <input class="form-input" type="number" min="1" id="itemMinStock" placeholder="10" />
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label">Unit Price (₱)</label>
+          <input class="form-input" type="number" min="0" step="1" id="itemPrice" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelBtn">Cancel</button>
+        <button class="btn-save" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
